@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Waste Map</title>
+<link rel="stylesheet" href="style.css">
+
+<script src="https://maps.googleapis.com/maps/api/js"></script>
+
+</head>
+
+<body>
+
+<header>
+<h1>Waste Map</h1>
+</header>
+
+<div id="map" style="height:500px;width:100%"></div>
+
+<script>
+
+function initMap(){
+
+var map = new google.maps.Map(document.getElementById("map"), {
+zoom:5,
+center:{lat:20.5937,lng:78.9629}
+});
+
+}
+
+window.onload = initMap;
+
+</script>
+
+</body>
+</html>

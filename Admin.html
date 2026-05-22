@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Admin Waste Dashboard</h1>
+
+<div class="container">
+
+<ul id="adminList"></ul>
+
+</div>
+
+<script>
+
+let reports = JSON.parse(localStorage.getItem("reports")) || [];
+
+let adminList = document.getElementById("adminList");
+
+reports.forEach((r,index)=>{
+
+let li = document.createElement("li");
+
+li.innerHTML =
+"Name: "+r.name+"<br>"+
+"Location: "+r.location+"<br>"+
+"Type: "+r.type+"<br>"+
+"Status: "+r.status+"<br>"+
+"<button onclick='updateStatus("+index+")'>Mark Cleaned</button><hr>";
+
+adminList.appendChild(li);
+
+});
+
+function updateStatus(i){
+
+reports[i].status="Cleaned";
+
+localStorage.setItem("reports",JSON.stringify(reports));
+
+location.reload();
+
+}
+
+</script>
+
+</body>
+</html>

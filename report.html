@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Report Waste</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Report Waste Location</h1>
+
+<div class="container">
+
+<form id="wasteForm">
+
+<input type="text" id="name" placeholder="Your Name" required>
+
+<input type="text" id="location" placeholder="Waste Location" required>
+
+<select id="type">
+<option>Plastic Waste</option>
+<option>Food Waste</option>
+<option>Electronic Waste</option>
+<option>Other</option>
+</select>
+
+<input type="file" id="image">
+<input type="file" id="image" onchange="previewImage()">
+
+<img id="preview" width="200">
+
+<button type="submit">Submit Report</button>
+
+</form>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

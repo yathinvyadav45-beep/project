@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Waste Statistics</title>
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<h1>Waste Statistics</h1>
+
+<canvas id="wasteChart"></canvas>
+
+<script>
+
+let reports = JSON.parse(localStorage.getItem("reports")) || [];
+
+let plastic=0, food=0, electronic=0, other=0;
+
+reports.forEach(r=>{
+
+if(r.type=="Plastic Waste") plastic++;
+else if(r.type=="Food Waste") food++;
+else if(r.type=="Electronic Waste") electronic++;
+else other++;
+
+});
+
+let ctx=document.getElementById("wasteChart");
+
+new Chart(ctx,{
+type:"pie",
+data:{
+labels:["Plastic","Food","Electronic","Other"],
+datasets:[{
+data:[plastic,food,electronic,other]
+}]
+}
+});
+
+</script>
+
+</body>
+</html>
